@@ -5,4 +5,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.phpmyadmin.rule=Host(`${PMA_TRAEFIK_HOST:-pma.localhost}`)"
       - "traefik.http.routers.phpmyadmin.entrypoints=web"
+      # For HTTPS (Let's Encrypt or local self-signed cert), switch 'web' to 'websecure' and uncomment:
+      # - "traefik.http.routers.phpmyadmin.tls=true"
+      # - "traefik.http.routers.phpmyadmin.tls.certresolver=letsencrypt"
       - "traefik.http.services.phpmyadmin.loadbalancer.server.port=80"

@@ -4,7 +4,9 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.aowow.rule=Host(`${AOWOW_TRAEFIK_HOST:-aowow.localhost}`)"
       - "traefik.http.routers.aowow.entrypoints=web"
-      # For public HTTPS domains, replace 'web' above with 'websecure' and uncomment:
+      # For HTTPS (Let's Encrypt or local self-signed cert), switch 'web' to 'websecure',
+      # set AOWOW_SITE_HOST=https://... in AoWoW's .env, and uncomment:
+      # - "traefik.http.routers.aowow.tls=true"
       # - "traefik.http.routers.aowow.tls.certresolver=letsencrypt"
       - "traefik.http.services.aowow.loadbalancer.server.port=80"
 
@@ -13,4 +15,7 @@ services:
       - "traefik.enable=true"
       - "traefik.http.routers.aowow-dev.rule=Host(`${AOWOW_TRAEFIK_HOST:-aowow.localhost}`)"
       - "traefik.http.routers.aowow-dev.entrypoints=web"
+      # For HTTPS, switch 'web' to 'websecure' and uncomment:
+      # - "traefik.http.routers.aowow-dev.tls=true"
+      # - "traefik.http.routers.aowow-dev.tls.certresolver=letsencrypt"
       - "traefik.http.services.aowow-dev.loadbalancer.server.port=80"
