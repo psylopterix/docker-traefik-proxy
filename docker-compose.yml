@@ -6,6 +6,7 @@ services:
     command:
       - "--api.insecure=${TRAEFIK_DASHBOARD:-true}"
       - "--providers.docker=true"
+      - "--providers.file.directory=/dynamic"
       - "--providers.docker.exposedbydefault=false"
       - "--providers.docker.network=${AC_DOCKER_NETWORK:-wow-server-playerbots_ac-network}"
       - "--entrypoints.web.address=:80"
@@ -19,6 +20,8 @@ services:
     volumes:
       - /var/run/docker.sock:/var/run/docker.sock:ro
       - traefik_letsencrypt:/letsencrypt
+      - ./certs:/certs:ro
+      - ./dynamic:/dynamic:ro
     labels:
       - "traefik.enable=${TRAEFIK_DASHBOARD:-true}"
       - "traefik.http.routers.traefik.rule=Host(`${TRAEFIK_HOST:-traefik.localhost}`)"
