@@ -29,4 +29,4 @@ Central [Traefik v3](https://traefik.io) reverse proxy setup to run Docker web s
      -keyout certs/localhost.key -out certs/localhost.crt \
      -subj "/CN=localhost" -addext "subjectAltName=DNS:localhost,DNS:*.localhost"
    ```
-2. Create `dynamic/tls.yml` pointing to `/certs/localhost.crt` and `/certs/localhost.key`, then enable `entrypoints=websecure` and `tls=true` (without `certresolver`) in your service override.
+2. Copy `examples/tls.yml` to `dynamic/tls.yml`, then enable `entrypoints=websecure` and `tls=true` (without `certresolver`) in your service override.
